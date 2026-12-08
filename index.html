@@ -6,14 +6,14 @@
 <title>Tmor Erfoud - Dattes du Sahara | Ilyas</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-  body{background:#FFFBF0;color:#2B1A0A}
+  body{background:#FFFBF0;color:#2B1A0A;overflow-x:hidden}
   header{background:#2B1A0A;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
   .logo{font-size:24px;font-weight:900;color:#FFC244;line-height:1.1}
   .logo span{color:#fff;font-size:13px;font-weight:400}
   .btn{background:#FFC244;color:#2B1A0A!important;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:800;font-size:14px}
   .promo-bar{background:#FFC244;text-align:center;padding:12px 5%;font-weight:900;font-size:15px}
-  .hero{background:linear-gradient(135deg,#2B1A0A,#5C3A21,#8B5E3C);color:#fff;padding:50px 5% 60px;display:flex;gap:30px;flex-wrap:wrap;align-items:center}
-  .hero-text{flex:1;min-width:300px}
+  .hero{background:linear-gradient(135deg,#2B1A0A,#5C3A21,#8B5E3C);color:#fff;padding:50px 5% 60px;display:flex;gap:30px;flex-wrap:wrap;align-items:center;position:relative;overflow:hidden}
+  .hero-text{flex:1;min-width:300px;position:relative;z-index:2}
   .badge{background:#FFC244;color:#2B1A0A;padding:6px 14px;border-radius:20px;font-weight:800;font-size:13px;display:inline-block}
   .hero-text h1{font-size:50px;line-height:1.05;margin:18px 0;font-weight:900}
   .hero-text h1 span{color:#FFC244}
@@ -22,13 +22,15 @@
   .hero-btns a{padding:14px 24px;border-radius:30px;font-weight:800;font-size:15px;text-decoration:none;display:inline-block}
   .btn-gold{background:#FFC244;color:#2B1A0A}
   .btn-white{background:#fff;color:#2B1A0A}
-  .hero-img{flex:1;min-width:280px;background:#FFF7E6;border-radius:30px;padding:20px;text-align:center}
+  .hero-img{flex:1;min-width:280px;background:#FFF7E6;border-radius:30px;padding:20px;text-align:center;position:relative;z-index:2;animation:float 3s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
   .hero-img img{width:100%;height:240px;object-fit:cover;border-radius:20px}
   .section{padding:40px 5%}
   .section h2{font-size:30px;margin-bottom:8px}
   .sub{color:#888;margin-bottom:25px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-  .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.07);position:relative}
+  .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.07);position:relative;transition:.3s;cursor:pointer}
+  .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 15px 30px rgba(0,0,0,.15)}
   .tag{position:absolute;top:12px;left:12px;background:#FFC244;padding:5px 12px;border-radius:15px;font-size:12px;font-weight:900;z-index:2}
   .card img{width:100%;height:190px;object-fit:cover;display:block}
   .card-body{padding:16px}
@@ -37,11 +39,12 @@
   .price-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .price{font-size:20px;font-weight:900;color:#8B5E3C}
   .price small{font-size:12px;color:#aaa;font-weight:400}
-  .add{background:#2B1A0A;color:#FFC244;padding:9px 14px;border-radius:20px;font-weight:800;text-decoration:none;font-size:13px}
-  .promo-box{background:linear-gradient(135deg,#FFC244,#FFD966);border:3px dashed #2B1A0A;border-radius:25px;padding:28px;text-align:center;margin-bottom:30px}
-  .promo-box .big-promo{font-size:36px;font-weight:900;line-height:1.2}
+  .add{background:#2B1A0A;color:#FFC244;padding:9px 14px;border-radius:20px;font-weight:800;text-decoration:none;font-size:13px;border:none;cursor:pointer}
+  .add:active{transform:scale(.9)}
+  .promo-box{background:linear-gradient(135deg,#FFC244,#FFD966);border:3px dashed #2B1A0A;border-radius:25px;padding:28px;text-align:center;margin-bottom:30px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
   .owner{background:#2B1A0A;color:#fff;border-radius:25px;padding:30px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-  .owner .avatar{width:90px;height:90px;background:#FFC244;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;flex-shrink:0}
+  .owner .avatar{width:90px;height:90px;background:#FFC244;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;flex-shrink:0;animation:float 3s ease-in-out infinite}
   .owner h2{color:#FFC244}
   .owner p{color:#E8DCC8;line-height:1.6;margin-top:8px;font-size:15px}
   .delivery{background:#fff;border-radius:25px;padding:25px;display:flex;gap:15px;flex-wrap:wrap;text-align:center}
@@ -53,13 +56,22 @@
   .form-box button{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:17px;margin-top:15px;cursor:pointer}
   footer{background:#2B1A0A;color:#aaa;padding:30px 5%;text-align:center;margin-top:30px}
   footer b{color:#FFC244;font-size:20px}
+  /* تمر حقيقي كيطيح بحال الشتا */
+  .datte-fall{position:fixed;top:-80px;z-index:999;pointer-events:auto;cursor:pointer;width:45px;height:65px;object-fit:cover;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;box-shadow:0 5px 15px rgba(0,0,0,.4);animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(115vh) rotate(380deg)}}
+  #score{position:fixed;bottom:20px;right:20px;background:#2B1A0A;color:#FFC244;padding:12px 18px;border-radius:50px;font-weight:900;z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+  #toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-100px);background:#2B1A0A;color:#fff;padding:14px 22px;border-radius:50px;font-weight:800;z-index:1001;transition:.4s;opacity:0}
+  #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 </style>
 </head>
 <body>
 
+<div id="toast">🌴 Bravo !</div>
+<div id="score">🌴 جمعتي : <span id="count">0</span> تمرة</div>
+
 <header>
   <div class="logo">Tmor Erfoud 🌴<br><span>By Ilyas - Dattes du Sahara</span></div>
-  <a href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20ncommander%20tmor%20Erfoud" class="btn">Commander 🌴</a>
+  <a href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20ncommander%20tmor%20Erfoud" class="btn">Commander 🌴 <span id="cart">0</span></a>
 </header>
 
 <div class="promo-bar">🎁 PROMO : Khless 10 Kg = Wesslek 13 Kg 🎁</div>
@@ -86,27 +98,27 @@
 
 <section class="section" id="dattes">
   <h2>Nos Dattes d'Erfoud 🌴</h2>
-  <p class="sub">Prix du souk d'Erfoud - Chez Ilyas</p>
+  <p class="sub">Prix du souk d'Erfoud - Chez Ilyas - ورك على أي تمرة كطيح باش تجمعها !</p>
   <div class="promo-box"><h2>🎁 PROMO SPÉCIALE 🎁</h2><div class="big-promo">Khless 10 Kg<br>= Wesslek 13 Kg</div><p style="margin-top:10px;">Khoud 10 Kg Majhoul Kbir = 700 DH<br>Katwesslek <b>10 Kg + 2 Kg FABOR + 1 Kg Bouslikhen FABOR</b></p></div>
 
   <h2 style="font-size:24px;margin-bottom:15px;">👑 Majhoul - مجهول</h2>
   <div class="grid" style="margin-bottom:35px;">
-    <div class="card"><span class="tag">👑 LE ROI - KBIR</span><img src="majhoul-kbir.jpg" alt="Majhoul Kbir"><div class="card-body"><h3>Majhoul Kbir - مجهول كبير</h3><p>La reine des dattes. Grosse, charnue, très sucrée.</p><div class="price-row"><div class="price">70 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Majhoul%20Kbir%201Kg">Commander</a></div></div></div>
-    <div class="card"><span class="tag" style="background:#1976D2;color:#fff;">MOYEN - WASAT</span><img src="majhoul-wasat.jpg" alt="Majhoul Wasat"><div class="card-body"><h3>Majhoul Wasat - مجهول متوسط</h3><p>Même goût que le Kbir, taille moyenne. Le meilleur rapport qualité / prix.</p><div class="price-row"><div class="price">50 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Majhoul%20Wasat%201Kg">Commander</a></div></div></div>
-    <div class="card"><span class="tag" style="background:#E8F5E9;">SGHIR - ECONOMIQUE</span><img src="majhoul-sghir.jpg" alt="Majhoul Sghir"><div class="card-body"><h3>Majhoul Sghir - مجهول صغير</h3><p>Petite taille mais même goût. Parfait pour tous les jours et pour le thé.</p><div class="price-row"><div class="price">30 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Majhoul%20Sghir%201Kg">Commander</a></div></div></div>
+    <div class="card"><span class="tag">👑 LE ROI - KBIR</span><img src="majhoul-kbir.jpg"><div class="card-body"><h3>Majhoul Kbir - مجهول كبير</h3><p>La reine des dattes. Grosse, charnue, très sucrée.</p><div class="price-row"><div class="price">70 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Majhoul Kbir')">Commander</button></div></div></div>
+    <div class="card"><span class="tag" style="background:#1976D2;color:#fff;">MOYEN - WASAT</span><img src="majhoul-wasat.jpg"><div class="card-body"><h3>Majhoul Wasat - مجهول متوسط</h3><p>Même goût que le Kbir, taille moyenne.</p><div class="price-row"><div class="price">50 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Majhoul Wasat')">Commander</button></div></div></div>
+    <div class="card"><span class="tag" style="background:#E8F5E9;">SGHIR - ECONOMIQUE</span><img src="majhoul-sghir.jpg"><div class="card-body"><h3>Majhoul Sghir - مجهول صغير</h3><p>Petite taille mais même goût. Parfait pour le thé.</p><div class="price-row"><div class="price">30 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Majhoul Sghir')">Commander</button></div></div></div>
   </div>
 
   <h2 style="font-size:24px;margin-bottom:15px;">🍯 Boufeggous - بوفكوس</h2>
   <div class="grid" style="margin-bottom:35px;">
-    <div class="card"><span class="tag" style="background:#2E7D32;color:#fff;">BEST SELLER - KBIR</span><img src="boufeggous-kbir.jpg" alt="Boufeggous Kbir"><div class="card-body"><h3>Boufeggous Kbir - بوفكوس كبير</h3><p>Goût de miel, très fondante. Idéale pour les enfants et le thé.</p><div class="price-row"><div class="price">40 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Boufeggous%20Kbir%201Kg">Commander</a></div></div></div>
-    <div class="card"><span class="tag" style="background:#1976D2;color:#fff;">MOYEN - WASAT</span><img src="boufeggous-wasat.jpg" alt="Boufeggous Wasat"><div class="card-body"><h3>Boufeggous Wasat - بوفكوس متوسط</h3><p>Même goût miel, taille moyenne. Le plus demandé pour Ramadan.</p><div class="price-row"><div class="price">35 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Boufeggous%20Wasat%201Kg">Commander</a></div></div></div>
-    <div class="card"><span class="tag" style="background:#E8F5E9;">SGHIR - ECONOMIQUE</span><img src="boufeggous-sghir.jpg" alt="Boufeggous Sghir"><div class="card-body"><h3>Boufeggous Sghir - بوفكوس صغير</h3><p>Petite taille, goût miel. Économique, pour tous les jours.</p><div class="price-row"><div class="price">25 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Boufeggous%20Sghir%201Kg">Commander</a></div></div></div>
+    <div class="card"><span class="tag" style="background:#2E7D32;color:#fff;">BEST SELLER - KBIR</span><img src="boufeggous-kbir.jpg"><div class="card-body"><h3>Boufeggous Kbir - بوفكوس كبير</h3><p>Goût de miel, très fondante.</p><div class="price-row"><div class="price">40 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Boufeggous Kbir')">Commander</button></div></div></div>
+    <div class="card"><span class="tag" style="background:#1976D2;color:#fff;">MOYEN - WASAT</span><img src="boufeggous-wasat.jpg"><div class="card-body"><h3>Boufeggous Wasat - بوفكوس متوسط</h3><p>Même goût miel, taille moyenne.</p><div class="price-row"><div class="price">35 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Boufeggous Wasat')">Commander</button></div></div></div>
+    <div class="card"><span class="tag" style="background:#E8F5E9;">SGHIR - ECONOMIQUE</span><img src="boufeggous-sghir.jpg"><div class="card-body"><h3>Boufeggous Sghir - بوفكوس صغير</h3><p>Petite taille, goût miel.</p><div class="price-row"><div class="price">25 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Boufeggous Sghir')">Commander</button></div></div></div>
   </div>
 
   <h2 style="font-size:24px;margin-bottom:15px;">🌴 الأنواع الأخرى</h2>
   <div class="grid">
-    <div class="card"><img src="lkhalt.jpg" alt="Lkhalt"><div class="card-body"><h3>Lkhalt - الخلط</h3><p>Mélange des meilleures dattes d'Erfoud. Goût unique, parfait pour tous les jours.</p><div class="price-row"><div class="price">25 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Lkhalt%201Kg">Commander</a></div></div></div>
-    <div class="card"><img src="bouslikhen.jpg" alt="Bouslikhen"><div class="card-body"><h3>Bouslikhen - بوسليخن</h3><p>Sèche, naturelle, se garde longtemps. Parfaite pour le voyage.</p><div class="price-row"><div class="price">25 DH <small>/ Kg</small></div><a class="add" href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20Bouslikhen%201Kg">Commander</a></div></div></div>
+    <div class="card"><img src="lkhalt.jpg"><div class="card-body"><h3>Lkhalt - الخلط</h3><p>Mélange des meilleures dattes d'Erfoud.</p><div class="price-row"><div class="price">25 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Lkhalt')">Commander</button></div></div></div>
+    <div class="card"><img src="bouslikhen.jpg"><div class="card-body"><h3>Bouslikhen - بوسليخن</h3><p>Sèche, naturelle, se garde longtemps.</p><div class="price-row"><div class="price">25 DH <small>/ Kg</small></div><button class="add" onclick="addToCart('Bouslikhen')">Commander</button></div></div></div>
   </div>
 </section>
 
@@ -115,8 +127,8 @@
     <div class="avatar">🌴</div>
     <div style="flex:1;min-width:250px;">
       <h2>Salam, c'est moi Ilyas 💛</h2>
-      <p>"Ana Ilyas, mn Erfoud. Kanbi3 tmor 7orr, direct mn palmeraie dyalna. Kan9ta3 b yeddi, kan tri b yeddi, w kansayfat nhar b nharo."</p>
-      <p style="margin-top:12px;">📍 Erfoud - Palmeraie, Route de Merzouga &nbsp; | &nbsp; 📞 0643468129</p>
+      <p>"Ana Ilyas, mn Erfoud. Kanbi3 tmor 7orr, direct mn palmeraie dyalna."</p>
+      <p style="margin-top:12px;">📍 Erfoud - Palmeraie &nbsp; | &nbsp; 📞 0643468129</p>
       <a href="https://wa.me/212643468129?text=Salam%20Ilyas%20bghit%20nswelk%203la%20tmor" style="display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:900;margin-top:12px;">Hdar m3a Ilyas f WhatsApp 💬</a>
     </div>
   </div>
@@ -173,6 +185,48 @@
 </footer>
 
 <script>
+let score = 0;
+let cartCount = 0;
+let cartItems = [];
+
+// تمر حقيقي كيطيح بحال الشتا
+function createFallingDatte(){
+  const d = document.createElement('img');
+  d.className = 'datte-fall';
+  d.src = 'tamra.jpg';
+  d.style.left = Math.random()*95 + 'vw';
+  d.style.animationDuration = (Math.random()*2+2.5) + 's';
+  let size = Math.random()*25+35;
+  d.style.width = size + 'px';
+  d.style.height = (size*1.4) + 'px';
+  d.onclick = function(){
+    score++;
+    document.getElementById('count').innerText = score;
+    showToast('🌴 Bravo ! Jma3ti ' + score + ' تمرة حقيقية !');
+    d.remove();
+    if(score==5) showToast('🎁 Bravo ! Jma3ti 5 ! 3andek 1 Kg FABOR !');
+    if(score==10) showToast('🔥 Wa3er ! Jma3ti 10 ! Nta vrai 7rayfi dyal tmor !');
+  };
+  document.body.appendChild(d);
+  setTimeout(()=>{ d.remove(); }, 6000);
+}
+setInterval(createFallingDatte, 350);
+
+function addToCart(name){
+  cartCount++;
+  cartItems.push(name);
+  document.getElementById('cart').innerText = cartCount;
+  showToast('✅ Zedti ' + name + ' l panier !');
+  setTimeout(()=>{ document.querySelector('.form-box').scrollIntoView({behavior:'smooth'}); }, 300);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  setTimeout(()=>{ t.classList.remove('show'); }, 2500);
+}
+
 function commander(){
   var nom = document.getElementById('nom').value || '---';
   var tel = document.getElementById('tel').value || '---';
@@ -181,7 +235,7 @@ function commander(){
   var fabor = document.getElementById('fabor').value;
   var ville = document.getElementById('ville').value;
   var adresse = document.getElementById('adresse').value || '---';
-  var msg = "Salam Ilyas, bghit ncommander 🌴%0A%0A" + "Nom: " + nom + "%0A" + "Tel: " + tel + "%0A" + "Datte: " + datte + "%0A" + "Quantité: " + qte + "%0A" + "Fabor: " + fabor + "%0A" + "Ville: " + ville + "%0A" + "Adresse: " + adresse;
+  var msg = "Salam Ilyas, bghit ncommander 🌴%0A%0A" + "Nom: " + nom + "%0A" + "Tel: " + tel + "%0A" + "Datte: " + datte + "%0A" + "Quantité: " + qte + "%0A" + "Fabor: " + fabor + "%0A" + "Ville: " + ville + "%0A" + "Adresse: " + adresse + "%0A%0A" + "Jma3t " + score + " تمرة f site dyalek 😂";
   window.open('https://wa.me/212643468129?text=' + msg, '_blank');
 }
 </script>
