@@ -56,8 +56,8 @@
   .form-box button{width:100%;background:#25D366;color:#fff;border:none;padding:16px;border-radius:12px;font-weight:900;font-size:17px;margin-top:15px;cursor:pointer}
   footer{background:#2B1A0A;color:#aaa;padding:30px 5%;text-align:center;margin-top:30px}
   footer b{color:#FFC244;font-size:20px}
-  /* تمر حقيقي كيطيح بحال الشتا */
-  .datte-fall{position:fixed;top:-80px;z-index:999;pointer-events:auto;cursor:pointer;width:45px;height:65px;object-fit:cover;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;box-shadow:0 5px 15px rgba(0,0,0,.4);animation:fall linear forwards}
+  /* 🌴 نخلة كطيح - تبدلات هنا */
+  .datte-fall{position:fixed;top:-80px;z-index:999;pointer-events:auto;cursor:pointer;animation:fall linear forwards;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
   @keyframes fall{to{transform:translateY(115vh) rotate(380deg)}}
   #score{position:fixed;bottom:20px;right:20px;background:#2B1A0A;color:#FFC244;padding:12px 18px;border-radius:50px;font-weight:900;z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,.3)}
   #toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-100px);background:#2B1A0A;color:#fff;padding:14px 22px;border-radius:50px;font-weight:800;z-index:1001;transition:.4s;opacity:0}
@@ -67,7 +67,7 @@
 <body>
 
 <div id="toast">🌴 Bravo !</div>
-<div id="score">🌴 جمعتي : <span id="count">0</span> تمرة</div>
+<div id="score">🌴 جمعتي : <span id="count">0</span> نخلة</div>
 
 <header>
   <div class="logo">Tmor Erfoud 🌴<br><span>By Ilyas - Dattes du Sahara</span></div>
@@ -98,7 +98,7 @@
 
 <section class="section" id="dattes">
   <h2>Nos Dattes d'Erfoud 🌴</h2>
-  <p class="sub">Prix du souk d'Erfoud - Chez Ilyas - ورك على أي تمرة كطيح باش تجمعها !</p>
+  <p class="sub">Prix du souk d'Erfoud - Chez Ilyas - ورك على أي نخلة كطيح باش تجمعها !</p>
   <div class="promo-box"><h2>🎁 PROMO SPÉCIALE 🎁</h2><div class="big-promo">Khless 10 Kg<br>= Wesslek 13 Kg</div><p style="margin-top:10px;">Khoud 10 Kg Majhoul Kbir = 700 DH<br>Katwesslek <b>10 Kg + 2 Kg FABOR + 1 Kg Bouslikhen FABOR</b></p></div>
 
   <h2 style="font-size:24px;margin-bottom:15px;">👑 Majhoul - مجهول</h2>
@@ -189,20 +189,18 @@ let score = 0;
 let cartCount = 0;
 let cartItems = [];
 
-// تمر حقيقي كيطيح بحال الشتا
+// 🌴 نخلة كطيح - هادي هي اللي تبدلات
 function createFallingDatte(){
-  const d = document.createElement('img');
+  const d = document.createElement('div');
   d.className = 'datte-fall';
-  d.src = 'tamra.jpg';
+  d.innerHTML = '🌴';
   d.style.left = Math.random()*95 + 'vw';
   d.style.animationDuration = (Math.random()*2+2.5) + 's';
-  let size = Math.random()*25+35;
-  d.style.width = size + 'px';
-  d.style.height = (size*1.4) + 'px';
+  d.style.fontSize = (Math.random()*25+35) + 'px';
   d.onclick = function(){
     score++;
     document.getElementById('count').innerText = score;
-    showToast('🌴 Bravo ! Jma3ti ' + score + ' تمرة حقيقية !');
+    showToast('🌴 Bravo ! Jma3ti ' + score + ' نخلة !');
     d.remove();
     if(score==5) showToast('🎁 Bravo ! Jma3ti 5 ! 3andek 1 Kg FABOR !');
     if(score==10) showToast('🔥 Wa3er ! Jma3ti 10 ! Nta vrai 7rayfi dyal tmor !');
@@ -235,7 +233,7 @@ function commander(){
   var fabor = document.getElementById('fabor').value;
   var ville = document.getElementById('ville').value;
   var adresse = document.getElementById('adresse').value || '---';
-  var msg = "Salam Ilyas, bghit ncommander 🌴%0A%0A" + "Nom: " + nom + "%0A" + "Tel: " + tel + "%0A" + "Datte: " + datte + "%0A" + "Quantité: " + qte + "%0A" + "Fabor: " + fabor + "%0A" + "Ville: " + ville + "%0A" + "Adresse: " + adresse + "%0A%0A" + "Jma3t " + score + " تمرة f site dyalek 😂";
+  var msg = "Salam Ilyas, bghit ncommander 🌴%0A%0A" + "Nom: " + nom + "%0A" + "Tel: " + tel + "%0A" + "Datte: " + datte + "%0A" + "Quantité: " + qte + "%0A" + "Fabor: " + fabor + "%0A" + "Ville: " + ville + "%0A" + "Adresse: " + adresse + "%0A%0A" + "Jma3t " + score + " نخلة f site dyalek 😂";
   window.open('https://wa.me/212643468129?text=' + msg, '_blank');
 }
 </script>
